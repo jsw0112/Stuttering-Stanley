@@ -1,0 +1,31 @@
+STUTTER SAMPLER - INSTALL ON MAC (Cubase)
+
+1. Quit Cubase.
+
+2. Copy the plugin:
+   - "Stutter Sampler.vst3"  ->  ~/Library/Audio/Plug-Ins/VST3/
+     (In Finder: Go > Go to Folder..., paste ~/Library/Audio/Plug-Ins/VST3/)
+   - Optional for Logic/GarageBand: "Stutter Sampler.component" -> ~/Library/Audio/Plug-Ins/Components/
+   - "Stutter Sampler.app" is a standalone version you can open by itself to try it out.
+
+3. This build isn't signed with an Apple developer certificate, so macOS may block it.
+   Open Terminal and run:
+
+   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/"Stutter Sampler.vst3"
+
+4. Open Cubase. It's listed as an instrument: add an Instrument Track and pick
+   Wilko > Stutter Sampler. If it doesn't show up, open Studio > VST Plug-in Manager,
+   click "Update Plug-in Information", and check the "Blocklist" tab.
+
+HOW TO USE
+- Drag an audio file from Finder onto the waveform (or click LOAD SAMPLE).
+- C3 plays the sample at its original pitch; other keys repitch it. Change ROOT if
+  your sample's pitch isn't C.
+- STUTTER on: holding a note repeats a slice of the sample. RATE sets the slice length.
+- SYNC on: RATE is a note value (1/4, 1/8, 1/16...) that follows Cubase's tempo.
+  SYNC off: RATE is in milliseconds.
+- START: where in the sample the slice begins (or click/drag on the waveform).
+- FADE: 0% = hard, choppy repeats; higher = softer, gated repeats.
+- ATTACK / RELEASE: fade in when a key is pressed, fade out when it's let go.
+- The sample is saved inside your Cubase project (files up to 3 minutes long),
+  so moving the original file won't break the project.

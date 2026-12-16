@@ -1,0 +1,47 @@
+name: Build macOS plugin
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Ninja
+        run: which ninja || brew install ninja
+
+      - name: Configure (universal: Intel + Apple Silicon)
+        run: >
+          cmake -B build -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+          -DSTUTTER_BUILD_TESTS=ON
+
+      - name: Build VST3, AU, Standalone and tests
+        run: cmake --build build --target StutterSampler_All RenderTest
+
+      - name: Run audio tests
+        run: ./build/RenderTest_artefacts/Release/RenderTest
+
+      - name: Sign (ad-hoc) and package
+        run: |
+          ART=build/StutterSampler_artefacts/Release
+          mkdir -p dist
+          cp -R "$ART/VST3/Stutter Sampler.vst3" dist/
+          cp -R "$ART/AU/Stutter Sampler.component" dist/
+          cp -R "$ART/Standalone/Stutter Sampler.app" dist/
+          for b in dist/*.vst3 dist/*.component dist/*.app; do
+            codesign --force --deep --sign - "$b"
+          done
+          lipo -info "dist/Stutter Sampler.vst3/Contents/MacOS/Stutter Sampler"
+          cp INSTALL.txt dist/
+          cd dist && ditto -c -k --sequesterRsrc . ../StutterSampler-mac.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StutterSampler-mac
+          path: StutterSampler-mac.zip
