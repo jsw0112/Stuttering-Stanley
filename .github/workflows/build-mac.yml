@@ -1,8 +1,8 @@
 name: Build macOS installer
 
+# Run manually from the Actions tab (GitHub's Mac runners haven't been available
+# for this account; build-on-mac.sh builds the installer locally instead).
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

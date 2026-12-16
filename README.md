@@ -4,6 +4,16 @@ A sampler instrument plugin (VST3 / AU / Standalone) built with JUCE 9. Drag in 
 
 ## Building
 
+On your Mac, in Terminal:
+
+```
+curl -fsSL https://raw.githubusercontent.com/jsw0112/Stuttering-Stanley/main/build-on-mac.sh | bash
+```
+
+That builds everything and leaves `Stuttering Stanley v1.0 Installer.pkg` on your Desktop.
+
+The GitHub Actions workflow can also build it (run it from the Actions tab):
+
 Each push triggers GitHub Actions, which builds a universal macOS binary (Intel + Apple Silicon, macOS 11+). The run produces `Stuttering Stanley v1.0 Installer.pkg`, which installs the VST3, AU and standalone app. Each build also publishes it on the v1.0.0 GitHub Release. See `INSTALL.txt`.
 
 To build locally:
