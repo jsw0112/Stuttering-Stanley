@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   macos:
-    runs-on: macos-latest
+    runs-on: macos-15-intel   # Intel runner; still builds a universal (Intel + Apple Silicon) binary
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
