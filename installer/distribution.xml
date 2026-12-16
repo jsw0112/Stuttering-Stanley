@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Stuttering Stanley v1.0</title>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <options customize="allow" require-scripts="false" hostArchitectures="x86_64,arm64"/>
+    <domains enable_localSystem="true"/>
+    <allowed-os-versions>
+        <os-version min="11.0"/>
+    </allowed-os-versions>
+
+    <choices-outline>
+        <line choice="vst3"/>
+        <line choice="app"/>
+        <line choice="au"/>
+    </choices-outline>
+
+    <choice id="vst3" title="VST3 Plugin (Cubase)"
+            description="Installs Stuttering Stanley.vst3 into /Library/Audio/Plug-Ins/VST3 for Cubase and other VST3 hosts.">
+        <pkg-ref id="com.wilko.stutteringstanley.vst3"/>
+    </choice>
+    <choice id="app" title="Standalone App"
+            description="Installs Stuttering Stanley.app into /Applications so you can play it without a DAW.">
+        <pkg-ref id="com.wilko.stutteringstanley.app"/>
+    </choice>
+    <choice id="au" title="Audio Unit (Logic / GarageBand)"
+            description="Installs Stuttering Stanley.component into /Library/Audio/Plug-Ins/Components.">
+        <pkg-ref id="com.wilko.stutteringstanley.au"/>
+    </choice>
+
+    <pkg-ref id="com.wilko.stutteringstanley.vst3" version="1.0.0" onConclusion="none">vst3.pkg</pkg-ref>
+    <pkg-ref id="com.wilko.stutteringstanley.app" version="1.0.0" onConclusion="none">app.pkg</pkg-ref>
+    <pkg-ref id="com.wilko.stutteringstanley.au" version="1.0.0" onConclusion="none">au.pkg</pkg-ref>
+</installer-gui-script>

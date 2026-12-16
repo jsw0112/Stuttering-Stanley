@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.22)
 # Runs on macOS 11 Big Sur and later (including Monterey)
 set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
 
-project(StutterSampler VERSION 1.0.0 LANGUAGES C CXX)
+project(StutteringStanley VERSION 1.0.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -22,10 +22,11 @@ endif()
 
 juce_add_plugin(StutterSampler
     COMPANY_NAME "Wilko"
-    BUNDLE_ID "com.wilko.stuttersampler"
+    BUNDLE_ID "com.wilko.stutteringstanley"
     PLUGIN_MANUFACTURER_CODE Wlko
     PLUGIN_CODE Stsm
-    PRODUCT_NAME "Stutter Sampler"
+    PRODUCT_NAME "Stuttering Stanley"
+    VERSION 1.0.0
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE
     NEEDS_MIDI_OUTPUT FALSE
@@ -62,7 +63,7 @@ if(STUTTER_BUILD_TESTS)
     juce_add_console_app(RenderTest PRODUCT_NAME "RenderTest")
     target_sources(RenderTest PRIVATE Tests/RenderTest.cpp Source/PluginProcessor.cpp Source/StutterVoice.cpp)
     target_compile_definitions(RenderTest PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 STUTTER_NO_EDITOR=1
-        JucePlugin_Name="Stutter Sampler")
+        JucePlugin_Name="Stuttering Stanley")
     target_link_libraries(RenderTest PRIVATE juce::juce_audio_utils juce::juce_audio_formats
         PUBLIC juce::juce_recommended_config_flags)
 endif()

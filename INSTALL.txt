@@ -1,21 +1,26 @@
-STUTTER SAMPLER - INSTALL ON MAC (Cubase)
+STUTTERING STANLEY v1.0 - INSTALL ON MAC
 
 1. Quit Cubase.
 
-2. Copy the plugin:
-   - "Stutter Sampler.vst3"  ->  ~/Library/Audio/Plug-Ins/VST3/
-     (In Finder: Go > Go to Folder..., paste ~/Library/Audio/Plug-Ins/VST3/)
-   - Optional for Logic/GarageBand: "Stutter Sampler.component" -> ~/Library/Audio/Plug-Ins/Components/
-   - "Stutter Sampler.app" is a standalone version you can open by itself to try it out.
+2. Right-click "Stuttering Stanley v1.0 Installer.pkg" and choose Open, then click Open
+   again. (It isn't signed with an Apple developer certificate, so a plain double-click
+   gets blocked the first time. On Monterey, if there's no Open button, go to
+   System Preferences > Security & Privacy > General and click "Open Anyway".)
 
-3. This build isn't signed with an Apple developer certificate, so macOS may block it.
-   Open Terminal and run:
+3. Follow the installer. It installs:
+   - VST3 plugin (Cubase)        -> /Library/Audio/Plug-Ins/VST3
+   - Standalone app              -> /Applications
+   - Audio Unit (Logic/GarageBand) -> /Library/Audio/Plug-Ins/Components
+   Click "Customize" to skip any of them. It asks for your Mac password.
 
-   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/"Stutter Sampler.vst3"
+4. Open Cubase and add an Instrument Track: Wilko > Stuttering Stanley.
+   If it doesn't show up: Studio > VST Plug-in Manager > Update Plug-in Information,
+   and check the Blocklist tab.
 
-4. Open Cubase. It's listed as an instrument: add an Instrument Track and pick
-   Wilko > Stutter Sampler. If it doesn't show up, open Studio > VST Plug-in Manager,
-   click "Update Plug-in Information", and check the "Blocklist" tab.
+STANDALONE APP
+Open Stuttering Stanley from Applications. Options > Audio/MIDI Settings lets you
+pick your MIDI keyboard and audio output. The app follows a fixed 120 BPM for
+synced stutter (there's no host tempo outside a DAW).
 
 HOW TO USE
 - Drag an audio file from Finder onto the waveform (or click LOAD SAMPLE).
@@ -29,3 +34,7 @@ HOW TO USE
 - ATTACK / RELEASE: fade in when a key is pressed, fade out when it's let go.
 - The sample is saved inside your Cubase project (files up to 3 minutes long),
   so moving the original file won't break the project.
+
+UNINSTALL
+Delete "Stuttering Stanley.vst3", "Stuttering Stanley.component" and
+"Stuttering Stanley.app" from the folders listed in step 3.

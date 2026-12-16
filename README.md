@@ -1,10 +1,10 @@
-# Stutter Sampler
+# Stuttering Stanley v1.0
 
 A sampler instrument plugin (VST3 / AU / Standalone) built with JUCE 9. Drag in an audio file, play it chromatically from a keyboard, and stutter-loop a slice of it, with the loop length either tempo-synced (1/1 to 1/64, including triplets) or set in milliseconds.
 
 ## Building
 
-Each push triggers GitHub Actions, which builds a universal macOS binary (Intel + Apple Silicon, macOS 11+). Download the `StutterSampler-mac` artifact from the run's page. See `INSTALL.txt` for install steps.
+Each push triggers GitHub Actions, which builds a universal macOS binary (Intel + Apple Silicon, macOS 11+). The run produces `Stuttering Stanley v1.0 Installer.pkg`, which installs the VST3, AU and standalone app. Pushing a tag like `v1.0.0` also publishes it as a GitHub Release. See `INSTALL.txt`.
 
 To build locally:
 

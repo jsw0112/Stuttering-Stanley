@@ -383,10 +383,17 @@ void StutterSamplerEditor::paint (Graphics& g)
     auto header = getLocalBounds().removeFromTop (56).reduced (20, 0);
     g.setColour (Colours_::text);
     g.setFont (Font (FontOptions (22.0f, Font::bold)));
-    g.drawText ("STUTTER", header, Justification::centredLeft);
-    const int w = GlyphArrangement::getStringWidthInt (Font (FontOptions (22.0f, Font::bold)), "STUTTER ");
+    const Font titleFont (FontOptions (22.0f, Font::bold));
+    g.setFont (titleFont);
+    g.drawText ("STUTTERING", header, Justification::centredLeft);
+    const int w1 = GlyphArrangement::getStringWidthInt (titleFont, "STUTTERING ");
     g.setColour (Colours_::accent);
-    g.drawText ("SAMPLER", header.withTrimmedLeft (w), Justification::centredLeft);
+    g.drawText ("STANLEY", header.withTrimmedLeft (w1), Justification::centredLeft);
+    const int w2 = GlyphArrangement::getStringWidthInt (titleFont, "STUTTERING STANLEY ");
+    g.setColour (Colours_::dim);
+    g.setFont (Font (FontOptions (13.0f)));
+    g.drawText ("v" + String (JucePlugin_VersionString).upToLastOccurrenceOf (".", false, false),
+                header.withTrimmedLeft (w2 + 2).withTrimmedTop (6), Justification::centredLeft);
 
     // controls panel
     auto panel = getLocalBounds().withTrimmedTop (300).reduced (16, 0).withTrimmedBottom (14).toFloat();
@@ -408,7 +415,7 @@ void StutterSamplerEditor::resized()
     auto header = b.removeFromTop (56).reduced (20, 12);
     loadButton.setBounds (header.removeFromRight (130));
     header.removeFromRight (12);
-    sampleNameLabel.setBounds (header.withTrimmedLeft (220));
+    sampleNameLabel.setBounds (header.withTrimmedLeft (330));
 
     b.removeFromTop (2);
     waveform.setBounds (b.removeFromTop (210).reduced (16, 0));
