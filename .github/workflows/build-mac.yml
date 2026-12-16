@@ -3,11 +3,10 @@ name: Build macOS installer
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
-  contents: write   # lets tagged builds publish a GitHub Release
+  contents: write   # lets the build publish the GitHub Release
 
 jobs:
   macos:
@@ -50,11 +49,12 @@ jobs:
           name: Stuttering-Stanley-v1.0-mac
           path: "Stuttering Stanley v1.0 Installer.pkg"
 
-      - name: Publish release (tagged builds only)
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          name: Stuttering Stanley ${{ github.ref_name }}
+          tag_name: v1.0.0
+          target_commitish: ${{ github.sha }}
+          name: Stuttering Stanley v1.0
           files: "Stuttering Stanley v1.0 Installer.pkg"
           body: |
             Mac installer for Stuttering Stanley (VST3 for Cubase, standalone app, and Audio Unit).

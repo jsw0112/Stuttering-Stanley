@@ -54,7 +54,6 @@ target_link_libraries(StutterSampler
         juce::juce_audio_formats
     PUBLIC
         juce::juce_recommended_config_flags
-        juce::juce_recommended_lto_flags
         juce::juce_recommended_warning_flags)
 
 # Offline render test (Linux/CI only): renders MIDI through the processor to a WAV.
