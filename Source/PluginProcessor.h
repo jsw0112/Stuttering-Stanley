@@ -27,6 +27,17 @@ inline constexpr Division kDivisions[] = {
 inline constexpr int kNumDivisions = (int) (sizeof (kDivisions) / sizeof (kDivisions[0]));
 inline constexpr int kDefaultDivision = 6; // 1/16
 
+/** Fixed MIDI CC assignments for the knobs (so a hardware controller can play them). */
+namespace MidiCC
+{
+    inline constexpr int start   = 4;
+    inline constexpr int rate    = 1;   // controls the note-value Rate when Sync is on, the ms Rate when off
+    inline constexpr int fade    = 15;
+    inline constexpr int attack  = 21;
+    inline constexpr int release = 2;
+    inline constexpr int gain    = 11;
+}
+
 /** Audio data shared with the voices. Only swapped under StutterSamplerProcessor::sampleLock. */
 struct LoadedSample
 {
@@ -87,6 +98,10 @@ public:
     double getSliceSeconds() const;
     double getHostBpm() const { return hostBpm.load(); }
 
+    /** Counts note starts and stutter repeats (drives the mascot animation). */
+    void notifyRetrigger() noexcept { retriggerCount.fetch_add (1, std::memory_order_relaxed); }
+    int getRetriggerCount() const noexcept { return retriggerCount.load (std::memory_order_relaxed); }
+
     juce::AudioProcessorValueTreeState apvts;
 
     //==============================================================================
@@ -106,6 +121,8 @@ public:
 
 private:
     static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
+    void applyMidiCC (const juce::MidiBuffer& midi);
+
     juce::String loadFromReader (juce::AudioFormatReader& reader, const juce::String& name, const juce::String& path);
     void installSample (std::shared_ptr<LoadedSample> newSample, const juce::String& name, const juce::String& path);
     juce::String encodeSampleAsFlacBase64 (const LoadedSample&) const;
@@ -118,6 +135,7 @@ private:
     LoadedSample* audioSample = nullptr;
     std::atomic<bool> sampleChanged { false };
     std::atomic<double> hostBpm { 120.0 };
+    std::atomic<int> retriggerCount { 0 };
 
     // Non-audio side (guarded by overviewLock). ownedSample keeps the audio data alive.
     mutable juce::CriticalSection overviewLock;

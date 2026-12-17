@@ -124,6 +124,8 @@ void StutterSamplerProcessor::processBlock (juce::AudioBuffer<float>& buffer, ju
                 if (*bpm > 0.0)
                     hostBpm.store (*bpm);
 
+    applyMidiCC (midi);
+
     const juce::SpinLock::ScopedTryLockType lock (sampleLock);
     if (! lock.isLocked())
         return; // a new sample is being swapped in right now; skip this block
@@ -146,6 +148,36 @@ void StutterSamplerProcessor::processBlock (juce::AudioBuffer<float>& buffer, ju
     else
     {
         buffer.applyGain (gainSmoothed.getTargetValue());
+    }
+}
+
+void StutterSamplerProcessor::applyMidiCC (const juce::MidiBuffer& midi)
+{
+    for (const auto meta : midi)
+    {
+        const auto m = meta.getMessage();
+        if (! m.isController())
+            continue;
+
+        juce::RangedAudioParameter* target = nullptr;
+        switch (m.getControllerNumber())
+        {
+            case MidiCC::start:   target = pStart; break;
+            case MidiCC::rate:    target = pSync->get() ? static_cast<juce::RangedAudioParameter*> (pDivision)
+                                                        : static_cast<juce::RangedAudioParameter*> (pTime); break;
+            case MidiCC::fade:    target = pFade; break;
+            case MidiCC::attack:  target = pAttack; break;
+            case MidiCC::release: target = pRelease; break;
+            case MidiCC::gain:    target = pGain; break;
+            default: break;
+        }
+
+        if (target != nullptr)
+        {
+            const float v = (float) m.getControllerValue() / 127.0f;
+            if (std::abs (target->getValue() - v) > 1.0e-6f)
+                target->setValueNotifyingHost (v); // knob follows the controller
+        }
     }
 }
 

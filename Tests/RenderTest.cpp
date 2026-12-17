@@ -201,7 +201,36 @@ int main()
         check (maxJump < 0.03f, "no clicks at loop points (max step " + String (maxJump, 4) + ")");
     }
 
-    // 8. State round trip (sample embedded in the project)
+    // 8. MIDI CC moves the knobs
+    {
+        p.prepareToPlay (sr, 512);
+        AudioBuffer<float> buf (2, 512);
+        MidiBuffer m;
+        m.addEvent (MidiMessage::controllerEvent (1, MidiCC::start, 64), 0);
+        m.addEvent (MidiMessage::controllerEvent (1, MidiCC::gain, 127), 0);
+        m.addEvent (MidiMessage::controllerEvent (1, MidiCC::attack, 0), 0);
+        m.addEvent (MidiMessage::controllerEvent (1, MidiCC::fade, 127), 0);
+        m.addEvent (MidiMessage::controllerEvent (1, MidiCC::release, 127), 0);
+        setParam (p, ParamIDs::sync, 1.0f);
+        m.addEvent (MidiMessage::controllerEvent (1, MidiCC::rate, 0), 0);
+        p.processBlock (buf, m);
+        check (std::abs (p.pStart->get() - 50.4f) < 0.5f, "CC4 sets Start (" + String (p.pStart->get(), 1) + " %)");
+        check (std::abs (p.pGain->get() - 12.0f) < 0.05f, "CC11 sets Gain to max");
+        check (p.pAttack->get() < 0.01f, "CC21 sets Attack");
+        check (std::abs (p.pFade->get() - 100.0f) < 0.01f, "CC15 sets Fade");
+        check (std::abs (p.pRelease->get() - 4000.0f) < 1.0f, "CC2 sets Release");
+        check (p.pDivision->getIndex() == 0, "CC1 sets the synced Rate when Sync is on");
+        setParam (p, ParamIDs::sync, 0.0f);
+        MidiBuffer m2;
+        m2.addEvent (MidiMessage::controllerEvent (1, MidiCC::rate, 127), 0);
+        p.processBlock (buf, m2);
+        check (std::abs (p.pTime->get() - 2000.0f) < 1.0f && p.pDivision->getIndex() == 0,
+               "CC1 sets the ms Rate when Sync is off");
+        setParam (p, ParamIDs::start, 0.0f);
+        setParam (p, ParamIDs::gain, 0.0f);
+    }
+
+    // 9. State round trip (sample embedded in the project)
     {
         setParam (p, ParamIDs::time, 333.0f);
         MemoryBlock state;

@@ -37,6 +37,10 @@ juce_add_plugin(StutterSampler
     AU_MAIN_TYPE kAudioUnitType_MusicDevice
     FORMATS VST3 AU Standalone)
 
+# Fonts/images compiled into the plugin
+juce_add_binary_data(StanleyAssets SOURCES Resources/Chewy-Regular.ttf)
+set_target_properties(StanleyAssets PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
+
 target_sources(StutterSampler PRIVATE
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp
@@ -50,6 +54,7 @@ target_compile_definitions(StutterSampler PUBLIC
 
 target_link_libraries(StutterSampler
     PRIVATE
+        StanleyAssets
         juce::juce_audio_utils
         juce::juce_audio_formats
     PUBLIC

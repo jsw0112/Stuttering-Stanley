@@ -33,6 +33,7 @@ void StutterVoice::startNote (int midiNote, float velocity, juce::SynthesiserSou
     envelope.setParameters (ep);
     envelope.reset();
     envelope.noteOn();
+    processor.notifyRetrigger();
 }
 
 void StutterVoice::stopNote (float, bool allowTailOff)
@@ -121,6 +122,7 @@ void StutterVoice::renderNextBlock (juce::AudioBuffer<float>& out, int startSamp
                 sliceCounter = std::fmod (sliceCounter - sliceLen, sliceLen);
                 sliceStartPos = startParamPos;   // Start changes apply at the next repeat
                 sourcePos = sliceStartPos + sliceCounter * ratio;
+                processor.notifyRetrigger();
             }
 
             const double fadeIn  = sliceCounter / fadeLen;
